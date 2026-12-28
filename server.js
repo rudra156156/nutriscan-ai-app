@@ -173,7 +173,7 @@ app.post("/api/auth/login", async (req, res) => {
 
 app.get("/api/auth/me", (req, res) => {
   const user = sessionUser(req);
-  if (!user) return res.status(401).json({ error: "Not signed in." });
+  if (!user) return res.json({ user: null });
   res.json({ user });
 });
 
