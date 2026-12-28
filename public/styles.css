@@ -58,6 +58,7 @@ main{max-width:1280px;margin:auto;padding:0 6.5%}.hero{min-height:540px;display:
 @media(prefers-reduced-motion:reduce){.hero-art:before,.orbit-one,.orbit-two,.food-stage,.food-piece,.scan-beam,.scene-tag i,.scene-orbit{animation:none!important}.food-stage{transform:rotateX(9deg) rotateZ(-8deg)}.scan-beam{display:none}}
 
 .mobile-nav{display:none}
+.mobile-daily-card{display:none}
 @media(max-width:620px){
   body{padding-bottom:calc(82px + env(safe-area-inset-bottom));background:#f4f6f1;color:#172219}
   body .ambient{display:none}
@@ -83,6 +84,16 @@ main{max-width:1280px;margin:auto;padding:0 6.5%}.hero{min-height:540px;display:
   .dashboard-welcome p{color:#c4d2c7}
   .dashboard-welcome .panel-title{color:#c5f36b}
   .database-status{display:none}
+  .mobile-daily-card{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:16px;padding:18px;background:#fff;border-radius:18px;box-shadow:0 7px 22px #19351f0d}
+  .mobile-daily-ring{--daily-progress:0deg;width:105px;height:105px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#66a86d var(--daily-progress),#e8eee5 0);position:relative}
+  .mobile-daily-ring:before{content:"";position:absolute;inset:8px;border-radius:50%;background:#fff}
+  .mobile-daily-ring>div{position:relative;text-align:center}
+  .mobile-daily-ring strong{display:block;font:800 25px var(--display);color:#172219}
+  .mobile-daily-ring span{display:block;font-size:7px;color:#77837b}
+  .mobile-daily-copy>span{display:block;font-size:7px;letter-spacing:1px;color:#77837b}
+  .mobile-daily-copy h3{font:750 20px var(--display);margin:6px 0;color:#172219}
+  .mobile-daily-copy p{font-size:9px;line-height:1.5;color:#77837b;margin:0 0 10px}
+  .mobile-daily-copy a{display:inline-flex;align-items:center;gap:14px;color:#2f6b43;font-size:9px;font-weight:700}
   .dashboard-metrics{grid-template-columns:1fr 1fr;gap:10px}
   .dashboard-metrics article{padding:14px;background:#fff;border:0;border-radius:14px;box-shadow:0 6px 18px #19351f0d}
   .dashboard-metrics article>span{color:#77837b}

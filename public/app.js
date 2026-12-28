@@ -559,6 +559,13 @@ async function loadStats(){
     $("dashboardProtein").innerHTML=`${stats.today.protein.toFixed(1)} <small>g</small>`;
     $("dashboardMeals").textContent=stats.today.meals;
     $("dashboardStreak").innerHTML=`${stats.streak} <small>${stats.streak===1?"day":"days"}</small>`;
+    const percent=Math.min(100,stats.caloriesPercent);
+    $("mobileDailyRing").style.setProperty("--daily-progress",`${percent*3.6}deg`);
+    $("mobileDailyPercent").textContent=`${percent}%`;
+    $("mobileDailyCalories").textContent=`${stats.today.calories.toLocaleString()} kcal today`;
+    $("mobileDailyTip").textContent=stats.today.meals
+      ? (percent<60?"A balanced meal next will keep your day on track.":percent<100?"You are building a steady nutrition rhythm.":"Daily goal reached — keep portions mindful.")
+      : "Start with a balanced meal to build your daily rhythm.";
     $("weeklyMeals").textContent=`${stats.weeklyMeals} ${stats.weeklyMeals===1?"meal":"meals"}`;
     $("peakDay").textContent=`Peak: ${stats.highestDay.label} · ${stats.highestDay.calories} kcal`;
     const max=Math.max(...stats.week.map(day=>day.calories),1);
