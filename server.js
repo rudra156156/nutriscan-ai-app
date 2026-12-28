@@ -642,7 +642,7 @@ app.post("/api/analyze-image", async (req, res) => {
     error: "Photo AI is not configured. Add GEMINI_API_KEY to your .env file, restart the server, or use food search."
   });
   try {
-    const model = process.env.GEMINI_MODEL || "gemini-2.0-flash";
+    const model = process.env.GEMINI_MODEL || "gemini-3.8-flash";
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${process.env.GEMINI_API_KEY}`;
     const prompt = `Identify the visible food and estimate its portion. Return ONLY valid JSON with keys food, serving, calories, protein, carbs, fat, fiber, notes. Nutrition values must be numeric, in kcal/grams, and clearly estimates for the pictured portion. If multiple foods are visible, give a concise combined estimate and mention uncertainty in notes. Do not claim medical accuracy.`;
     const response = await fetch(endpoint, {
