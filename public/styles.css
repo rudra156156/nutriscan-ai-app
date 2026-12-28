@@ -56,3 +56,66 @@ main{max-width:1280px;margin:auto;padding:0 6.5%}.hero{min-height:540px;display:
 @keyframes scenePulse{50%{opacity:.35;box-shadow:0 0 2px var(--lime)}}@keyframes orbitBadge{0%,100%{transform:translateY(0) rotateY(0)}50%{transform:translateY(-10px) rotateY(28deg)}}
 @media(max-width:620px){.hero-art{height:380px;border-radius:18px}.scene-tag{top:12px}.scene-orbit-a{left:9%;top:27%}.scene-orbit-b{right:8%;top:31%}.scan-beam{animation-duration:6s}}
 @media(prefers-reduced-motion:reduce){.hero-art:before,.orbit-one,.orbit-two,.food-stage,.food-piece,.scan-beam,.scene-tag i,.scene-orbit{animation:none!important}.food-stage{transform:rotateX(9deg) rotateZ(-8deg)}.scan-beam{display:none}}
+
+.mobile-nav{display:none}
+@media(max-width:620px){
+  body{padding-bottom:calc(82px + env(safe-area-inset-bottom));background:#f4f6f1;color:#172219}
+  body .ambient{display:none}
+  .topbar{position:sticky;top:0;height:64px;padding:0 18px;background:#f4f6f1f2;border-bottom:1px solid #17221910}
+  .topbar .brand{color:#172219;font-size:16px}
+  .topbar .brand-mark{width:32px;height:32px;border-radius:10px}
+  .topbar .status-label,.topbar .live-dot,.topbar .install-app{display:none}
+  .topbar .avatar{margin-left:0;width:38px;height:38px;background:#e3ebdc;color:#172219;border:0}
+  main{max-width:none;padding:0 16px}
+  .hero,.quick-stats{display:none}
+  .section{padding:22px 0 38px;scroll-margin-top:70px}
+  .section-heading{display:block;margin-bottom:16px}
+  .section-heading h2{font-size:27px;letter-spacing:-1.2px;color:#172219}
+  .section-heading>p{font-size:11px;color:#66736b}
+  .dashboard-section{padding-top:22px}
+  .dashboard-section .section-heading{margin-bottom:13px}
+  .dashboard-section .section-heading h2{font-size:25px}
+  .dashboard-shell{display:block}
+  .dashboard-sidebar{display:none}
+  .dashboard-main{gap:12px}
+  .dashboard-welcome{padding:18px;background:linear-gradient(120deg,#1d3b2c,#31543d);border:0;border-radius:18px;box-shadow:0 12px 30px #183b2820}
+  .dashboard-welcome h3{font-size:23px;color:#fff}
+  .dashboard-welcome p{color:#c4d2c7}
+  .dashboard-welcome .panel-title{color:#c5f36b}
+  .database-status{display:none}
+  .dashboard-metrics{grid-template-columns:1fr 1fr;gap:10px}
+  .dashboard-metrics article{padding:14px;background:#fff;border:0;border-radius:14px;box-shadow:0 6px 18px #19351f0d}
+  .dashboard-metrics article>span{color:#77837b}
+  .dashboard-metrics strong{color:#172219;font-size:22px}
+  .dashboard-metrics p{color:#7b877f}
+  .dashboard-grid{grid-template-columns:1fr}
+  .dashboard-card{background:#fff;border:0;border-radius:16px;box-shadow:0 7px 22px #19351f0d}
+  .dashboard-card-head h3{color:#172219}
+  .dashboard-card dl>div{border-bottom-color:#17221910}
+  .dashboard-card dt{color:#77837b}
+  .dashboard-card dd{color:#172219}
+  .dashboard-actions a{background:#f3f6ef}
+  .dashboard-actions strong{color:#172219}
+  .dashboard-actions small{color:#77837b}
+  .mobile-nav{position:fixed;z-index:50;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));height:68px;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding:6px 8px;background:#fff;border:1px solid #17221912;border-radius:22px;box-shadow:0 14px 38px #10291930}
+  .mobile-nav a,.mobile-nav button{height:55px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:transparent;color:#859189;text-decoration:none;font:500 8px var(--font);cursor:pointer}
+  .mobile-nav span{font-size:20px;line-height:1}
+  .mobile-nav a.active,.mobile-nav button.active{color:#2f6b43}
+  .mobile-nav a.active span,.mobile-nav button.active span{width:34px;height:34px;display:grid;place-items:center;border-radius:12px;background:#dff4c5;color:#21492f}
+  .discover-shell,.plan-shell,.scanner-grid,.insights-layout,.nearby-layout{grid-template-columns:1fr}
+  .discover-shell{border-radius:18px}
+  .discover-controls,.discovery-results{padding:18px;border:0}
+  .world-stage{min-height:360px}
+  .discovery-results{border-top:1px solid var(--line)}
+  .plan-form,.plan-output,.scan-panel,.result-panel,.meal-builder,.weekly-chart,.nearby-side{padding:18px}
+  .plan-fields,.custom-food-fields{grid-template-columns:1fr 1fr}
+  .scanner-grid{display:grid}
+  .nearby-layout{display:block}
+  .nearby-side{border-bottom:1px solid var(--line)}
+  .map{min-height:320px}
+  .history-row{grid-template-columns:1fr 58px 26px}
+  .history-row .history-metric:nth-of-type(3){display:none}
+  .closing-banner{margin-bottom:20px}
+  footer{padding-bottom:30px}
+  .toast{bottom:calc(92px + env(safe-area-inset-bottom))}
+}

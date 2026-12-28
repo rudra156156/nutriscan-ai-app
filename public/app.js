@@ -28,29 +28,33 @@ async function loadAccount(){
   try{
     const data=await api("/api/auth/me");
     currentAccount=data.user;
-    $("accountButton").textContent=currentAccount.name.charAt(0).toLocaleUpperCase();
-    $("accountButton").title=`Signed in as ${currentAccount.name}`;
-    renderDashboard();
+    if(currentAccount){
+      $("accountButton").textContent=currentAccount.name.charAt(0).toLocaleUpperCase();
+      $("accountButton").title=`Signed in as ${currentAccount.name}`;
+    }else{
+      $("accountButton").textContent="R";
+      $("accountButton").title="Sign in or create account";
+    }
   }catch{
     currentAccount=null;
     $("accountButton").textContent="R";
     $("accountButton").title="Sign in or create account";
-    renderDashboard();
   }
-  function renderDashboard(){
-    const signedIn=Boolean(currentAccount);
-    const name=signedIn?currentAccount.name:"Guest user";
-    const email=signedIn?currentAccount.email:"Sign in to save your progress";
-    $("dashboardName").textContent=name;
-    $("dashboardEmail").textContent=email;
-    $("dashboardInitial").textContent=signedIn?name.charAt(0).toLocaleUpperCase(): "N";
-    $("dashboardGreeting").textContent=signedIn?`Good day, ${name.split(" ")[0]}.`:"Good day, guest.";
-    $("dashboardStatus").textContent=signedIn?"Your account is saved in the secure SQLite database.":"Create an account to keep your nutrition data securely saved.";
-    $("dashboardProfileName").textContent=name;
-    $("dashboardProfileEmail").textContent=signedIn?email:"Not signed in";
-    $("dashboardMemberSince").textContent=signedIn?new Date(currentAccount.createdAt).toLocaleDateString(): "—";
-    $("dashboardAccountButton").textContent=signedIn?"Manage account":"Sign in / Register";
-  }
+  renderDashboard();
+}
+function renderDashboard(){
+  const signedIn=Boolean(currentAccount);
+  const name=signedIn?currentAccount.name:"Guest user";
+  const email=signedIn?currentAccount.email:"Sign in to save your progress";
+  $("dashboardName").textContent=name;
+  $("dashboardEmail").textContent=email;
+  $("dashboardInitial").textContent=signedIn?name.charAt(0).toLocaleUpperCase(): "N";
+  $("dashboardGreeting").textContent=signedIn?`Good day, ${name.split(" ")[0]}.`:"Good day, guest.";
+  $("dashboardStatus").textContent=signedIn?"Your account is saved in the secure SQLite database.":"Create an account to keep your nutrition data securely saved.";
+  $("dashboardProfileName").textContent=name;
+  $("dashboardProfileEmail").textContent=signedIn?email:"Not signed in";
+  $("dashboardMemberSince").textContent=signedIn?new Date(currentAccount.createdAt).toLocaleDateString(): "—";
+  $("dashboardAccountButton").textContent=signedIn?"Manage account":"Sign in / Register";
 }
 $("accountButton").onclick=()=>{
   if(currentAccount)showAccountPanel();else showAuthMode("login");
@@ -58,6 +62,15 @@ $("accountButton").onclick=()=>{
 };
 $("dashboardAccountButton").onclick=()=>{$("accountButton").click()};
 $("editDashboardAccount").onclick=()=>{$("accountButton").click()};
+$("mobileProfile").onclick=()=>{$("accountButton").click()};
+function updateMobileNav(){
+  const section=location.hash.slice(1)||"dashboard";
+  document.querySelectorAll("[data-mobile-nav]").forEach(item=>{
+    item.classList.toggle("active",item.dataset.mobileNav===section);
+  });
+}
+window.addEventListener("hashchange",updateMobileNav);
+updateMobileNav();
 $("closeAuth").onclick=()=>$("authDialog").close();
 $("authTabs").onclick=e=>{
   const button=e.target.closest("[data-auth-tab]");
